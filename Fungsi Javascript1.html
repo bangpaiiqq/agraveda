@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Bangun Ruang Terpadu</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px 100px 20px;
+        }
+
+        .kalkulator-container {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 { font-size: 26px; color: #38bdf8; margin-bottom: 5px; }
+        p.subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px; }
+
+        .tab-menu { display: flex; gap: 8px; margin-bottom: 25px; justify-content: center; flex-wrap: wrap; }
+        .tab-btn { background: rgba(15, 23, 42, 0.5); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 13px; }
+        .tab-btn.active { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: #38bdf8; }
+
+        .form-area { background: rgba(0, 0, 0, 0.2); padding: 25px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); display: none; animation: fadeIn 0.4s; }
+        .form-area.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .input-group { margin-bottom: 12px; text-align: left; }
+        label { display: block; margin-bottom: 6px; font-size: 13px; color: #cbd5e1; }
+        input { width: 100%; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; padding: 10px; border-radius: 8px; font-size: 15px; outline: none; }
+        input:focus { border-color: #38bdf8; }
+
+        .btn-hitung { width: 100%; background: #38bdf8; color: #0f172a; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+        .btn-hitung:hover { background: #0284c7; color: white; }
+
+        .hasil-box { margin-top: 25px; background: rgba(52, 211, 153, 0.1); border: 1px dashed rgba(52, 211, 153, 0.4); padding: 20px; border-radius: 12px; display: none; }
+        .hasil-box p { font-size: 14px; color: #a7f3d0; margin-bottom: 8px; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(52, 211, 153, 0.1); padding-bottom: 4px; }
+        .hasil-box strong { color: #34d399; font-size: 16px; }
+
+        .btn-kembali-floating { position: fixed; bottom: 30px; right: 30px; background-color: #1e293b; border: 1px solid rgba(255, 255, 255, 0.1); color: #e2e8f0; padding: 12px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); z-index: 9999; }
+        .btn-kembali-floating:hover { background-color: #38bdf8; color: #0f172a; transform: translateY(-4px); }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="btn-kembali-floating">Kembali ke Index</a>
+
+    <div class="kalkulator-container">
+        <h1>Kalkulator Bangun Ruang</h1>
+        <p class="subtitle">Implementasi Fungsi JavaScript Terpadu</p>
+
+        <div class="tab-menu">
+            <button class="tab-btn active" onclick="bukaKalkulator('kubus', this)">📦 Kubus</button>
+            <button class="tab-btn" onclick="bukaKalkulator('bola', this)">⚽ Bola</button>
+            <button class="tab-btn" onclick="bukaKalkulator('kerucut', this)">🍦 Kerucut</button>
+            <button class="tab-btn" onclick="bukaKalkulator('limas', this)">📐 Limas Segitiga</button>
+        </div>
+
+        <div id="kubus" class="form-area active">
+            <div class="input-group"><label>Sisi (s)</label><input type="number" id="in-sisi"></div>
+            <button class="btn-hitung" onclick="prosesKubus()">Hitung Kubus</button>
+        </div>
+
+        <div id="bola" class="form-area">
+            <div class="input-group"><label>Jari-jari (r)</label><input type="number" id="in-r-bola"></div>
+            <button class="btn-hitung" onclick="prosesBola()">Hitung Bola</button>
+        </div>
+
+        <div id="kerucut" class="form-area">
+            <div class="input-group"><label>Jari-jari (r)</label><input type="number" id="in-r-kerucut"></div>
+            <div class="input-group"><label>Tinggi (t)</label><input type="number" id="in-t-kerucut"></div>
+            <button class="btn-hitung" onclick="prosesKerucut()">Hitung Kerucut</button>
+        </div>
+
+        <div id="limas" class="form-area">
+            <div class="input-group"><label>Alas Segitiga (a)</label><input type="number" id="in-a-limas"></div>
+            <div class="input-group"><label>Tinggi Segitiga Alas (ts)</label><input type="number" id="in-ts-limas"></div>
+            <div class="input-group"><label>Tinggi Limas (tl)</label><input type="number" id="in-tl-limas"></div>
+            <button class="btn-hitung" onclick="prosesLimas()">Hitung Limas</button>
+        </div>
+
+        <div id="area-hasil" class="hasil-box"></div>
+    </div>
+
+    <script>
+        // FUNGSI INTI (MATERI RETURN VALUE & PARAMETER)
+        const hitungVolLimas = (a, ts, tl) => (1/3) * (0.5 * a * ts) * tl;
+        const hitungVolKubus = (s) => Math.pow(s, 3);
+        const hitungVolBola = (r) => (4/3) * Math.PI * Math.pow(r, 3);
+        const hitungLuasBola = (r) => 4 * Math.PI * Math.pow(r, 2);
+        const hitungVolKerucut = (r, t) => (1/3) * Math.PI * Math.pow(r, 2) * t;
+        const hitungLuasKerucut = (r, t) => {
+            let s = Math.sqrt((r*r) + (t*t));
+            return Math.PI * r * (r + s);
+        }
+
+        // LOGIKA UI
+        function bukaKalkulator(id, btn) {
+            document.querySelectorAll('.form-area').forEach(f => f.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('area-hasil').style.display = 'none';
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function prosesLimas() {
+            let a = parseFloat(document.getElementById('in-a-limas').value);
+            let ts = parseFloat(document.getElementById('in-ts-limas').value);
+            let tl = parseFloat(document.getElementById('in-tl-limas').value);
+            if (isNaN(a) || isNaN(ts) || isNaN(tl)) return;
+            tampilkanHasil(`<p><span>Volume Limas Segitiga:</span> <strong>${hitungVolLimas(a, ts, tl).toFixed(2)}</strong></p>`);
+        }
+
+        function prosesKubus() {
+            let s = parseFloat(document.getElementById('in-sisi').value);
+            tampilkanHasil(`<p><span>Volume Kubus:</span> <strong>${hitungVolKubus(s).toFixed(2)}</strong></p>`);
+        }
+
+        function prosesBola() {
+            let r = parseFloat(document.getElementById('in-r-bola').value);
+            tampilkanHasil(`<p><span>Vol Bola:</span> <strong>${hitungVolBola(r).toFixed(2)}</strong></p><p><span>Luas Bola:</span> <strong>${hitungLuasBola(r).toFixed(2)}</strong></p>`);
+        }
+
+        function prosesKerucut() {
+            let r = parseFloat(document.getElementById('in-r-kerucut').value);
+            let t = parseFloat(document.getElementById('in-t-kerucut').value);
+            tampilkanHasil(`<p><span>Vol Kerucut:</span> <strong>${hitungVolKerucut(r, t).toFixed(2)}</strong></p><p><span>Luas Kerucut:</span> <strong>${hitungLuasKerucut(r, t).toFixed(2)}</strong></p>`);
+        }
+
+        function tampilkanHasil(html) {
+            let res = document.getElementById('area-hasil');
+            res.innerHTML = html; res.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Sekolah</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #f4f6f8;
+            text-align: left;
+            padding: 14px;
+            width: 35%;
+            color: #333;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        td {
+            padding: 14px;
+            color: #555;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:last-child th,
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        a {
+            color: #2196f3;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            th {
+                width: 45%;
+            }
+        }
+
+        /* 🔥 Tombol kembali */
+        .kembali-btn {
+            position: fixed;
+            bottom: 80px; /* agak naik dari bawah */
+            right: 25px;
+            text-decoration: none;
+        }
+
+        .kembali-btn button {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            box-shadow: 0 0 12px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .kembali-btn button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📘 Data Sekolah</h1>
+
+    <div class="card">
+        <table id="tabelSekolah"></table>
+    </div>
+</div>
+
+<script>
+    const dataSekolah = {
+        namaSekolah: "SMK Negeri 1 Purwokerto",
+        alamatSekolah: "Jl. dr. Soeparno No. 29 Purwokerto",
+        namaJurusan: ["PPLG", "TKJ", "AKL", "MPLB"],
+        jumlahSiswa: 2128,
+        alamatWebsite: "https://www.smkn1purwokerto.sch.id",
+        jumlahGuru: 145,
+        namaEkskul: ["Paskibra", "Pramuka", "Futsal", "PMR", "Rohis"],
+        fasilitas: ["Laboratorium Komputer", "Perpustakaan", "Lapangan Olahraga", "WiFi", "Kelas Belajar", "Kantin"],
+        jumlahTenagaPendidik: 50,
+        namaKepalaSekolah: "Drs. Witoto",
+        namaKapro: "Ichsan Romdhona, S.Pd",
+        namaWaliKelas: "Dwi Prastanti Fajriatun, S.Pd",
+        namaGuruWali: "Dwi Prastanti Fajriatun, S.Pd"
+    };
+
+    const tabel = document.getElementById("tabelSekolah");
+
+    function tambahBaris(judul, isi) {
+        const row = tabel.insertRow();
+        const th = document.createElement("th");
+        const td = document.createElement("td");
+        th.innerHTML = judul;
+        td.innerHTML = isi;
+        row.appendChild(th);
+        row.appendChild(td);
+    }
+
+    tambahBaris("Nama Sekolah", dataSekolah.namaSekolah);
+    tambahBaris("Alamat Sekolah", dataSekolah.alamatSekolah);
+    tambahBaris("Nama Jurusan", dataSekolah.namaJurusan.join(", "));
+    tambahBaris("Jumlah Siswa", dataSekolah.jumlahSiswa + " orang");
+    tambahBaris("Alamat Website", `<a href="${dataSekolah.alamatWebsite}" target="_blank">${dataSekolah.alamatWebsite}</a>`);
+    tambahBaris("Jumlah Guru", dataSekolah.jumlahGuru + " orang");
+    tambahBaris("Nama Ekskul", dataSekolah.namaEkskul.join(", "));
+    tambahBaris("Fasilitas", dataSekolah.fasilitas.join(", "));
+    tambahBaris("Jumlah Tenaga Pendidik", dataSekolah.jumlahTenagaPendidik + " orang");
+    tambahBaris("Nama Kepala Sekolah", dataSekolah.namaKepalaSekolah);
+    tambahBaris("Nama Kapro", dataSekolah.namaKapro);
+    tambahBaris("Nama Wali Kelas", dataSekolah.namaWaliKelas);
+    tambahBaris("Nama Guru Wali", dataSekolah.namaGuruWali);
+</script>
+
+<!-- 🔥 Tombol kembali -->
+<a href="index.html" class="kembali-btn">
+    <button> Kembali ke index</button>
+</a>
+
+</body>
+</html>

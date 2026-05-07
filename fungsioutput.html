@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Fungsi Output JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        /* 🔥 Tombol kembali */
+        .kembali-btn {
+            position: fixed;
+            bottom: 80px; /* agak naik dari bawah */
+            right: 20px;
+            text-decoration: none;
+        }
+
+        .kembali-btn button {
+            background: linear-gradient(135deg, #00e5ff, #00bcd4);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,229,255,0.7);
+            transition: 0.3s;
+        }
+
+        .kembali-btn button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0,229,255,1);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Fungsi Output JavaScript</h2>
+
+<p id="hasil"></p>
+
+<script>
+    // 1. Output ke HTML (innerHTML)
+    document.getElementById("hasil").innerHTML = "Selamat Datang di HTML";
+
+    // 2. Output dengan document.write()
+    document.write("<p></p>");
+
+    // 3. Output dengan alert()
+    alert("Ini output alert!");
+
+    // 4. Output ke console
+    console.log("Ini output ke console");
+</script>
+
+<!-- 🔥 Tombol kembali -->
+<a href="index.html" class="kembali-btn">
+    <button>Kembali ke index</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Array Buah & Kendaraan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Tombol kembali */
+        .btn-kembali {
+            position: fixed;
+            right: 20px;
+            bottom: 80px;
+
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-kembali:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-kembali:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Manipulasi Array Buah</h2>
+<div id="output-buah"></div>
+
+<h2>Manipulasi Array Kendaraan</h2>
+<div id="output-kendaraan"></div>
+
+<!-- Tombol kembali -->
+<a href="index.html" class="btn-kembali">Kembali ke index</a>
+
+<script>
+    function tampilkanArray(target, judul, array) {
+        target.innerHTML += `
+            <div class="box">
+                <strong>${judul}</strong><br>
+                ${array.join(", ")}
+            </div>
+        `;
+    }
+
+    // ========================
+    // ARRAY BUAH
+    // ========================
+    const outputBuah = document.getElementById("output-buah");
+
+    let buah = ["apel", "jeruk", "mangga", "pisang"];
+    tampilkanArray(outputBuah, "Array Awal:", buah);
+
+    buah[0] = "anggur";
+    buah[1] = "melon";
+    tampilkanArray(outputBuah, "Setelah Mengganti Data:", buah);
+
+    buah.splice(0, 1);
+    buah.splice(buah.indexOf("pisang"), 1);
+    tampilkanArray(outputBuah, "Setelah Menghapus Data:", buah);
+
+
+    // ========================
+    // ARRAY KENDARAAN
+    // ========================
+    const outputKendaraan = document.getElementById("output-kendaraan");
+
+    let kendaraan = ["motor", "mobil", "bus", "sepeda"];
+    tampilkanArray(outputKendaraan, "Array Awal:", kendaraan);
+
+    kendaraan[0] = "kereta";
+    kendaraan[1] = "pesawat";
+    tampilkanArray(outputKendaraan, "Setelah Mengganti Data:", kendaraan);
+
+    kendaraan.splice(0, 1);
+    kendaraan.splice(kendaraan.indexOf("sepeda"), 1);
+    tampilkanArray(outputKendaraan, "Setelah Menghapus Data:", kendaraan);
+</script>
+
+</body>
+</html>

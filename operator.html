@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Operator Perbandingan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #4facfe;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00c6ff;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .true {
+            color: green;
+            font-weight: bold;
+        }
+
+        .false {
+            color: red;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* 🔥 Tombol kembali */
+        .kembali-btn {
+            position: fixed;
+            bottom: 80px; /* tidak terlalu bawah */
+            right: 25px;
+            text-decoration: none;
+        }
+
+        .kembali-btn button {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .kembali-btn button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🔍 Operator Perbandingan</h2>
+
+    <input type="number" id="a" placeholder="Masukkan nilai A">
+    <input type="number" id="b" placeholder="Masukkan nilai B">
+
+    <button onclick="hitung()">Bandingkan</button>
+
+    <div id="hasil"></div>
+
+    <div class="footer"></div>
+</div>
+
+<script>
+function formatHasil(label, value) {
+    let kelas = value ? "true" : "false";
+    return `<tr>
+                <td>${label}</td>
+                <td class="${kelas}">${value}</td>
+            </tr>`;
+}
+
+function hitung() {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+
+    let hasil = `
+        <table>
+            ${formatHasil("a == b", a == b)}
+            ${formatHasil("a === b", a === b)}
+            ${formatHasil("a != b", a != b)}
+            ${formatHasil("a !== b", a !== b)}
+            ${formatHasil("a > b", a > b)}
+            ${formatHasil("a < b", a < b)}
+            ${formatHasil("a >= b", a >= b)}
+            ${formatHasil("a <= b", a <= b)}
+        </table>
+    `;
+
+    document.getElementById("hasil").innerHTML = hasil;
+}
+</script>
+
+<!-- 🔥 Tombol kembali -->
+<a href="index.html" class="kembali-btn">
+    <button>Kembali ke index</button>
+</a>
+
+</body>
+</html>

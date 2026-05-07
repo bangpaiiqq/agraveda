@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Perulangan JS</title>
+    <style>
+        /* Desain dasar biar teks ga nempel pinggir banget */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px 20px 80px 20px; /* Padding bawah dibesarin biar teks ga ketutup tombol */
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Desain Tombol Melayang */
+        .btn-kembali-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .btn-kembali-floating:hover {
+            background-color: #0284c7;
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.6);
+        }
+    </style>
+</head>
+<body>
+    
+    <a href="index.html" class="btn-kembali-floating">🏠 Kembali ke Index</a>
+
+    <h2>Hasil Eksekusi JavaScript:</h2>
+    <hr>
+
+    <script>
+        // 1. Perulangan For
+        for(let counter = 12; counter < 101; counter+=3){
+            document.write("<p>Perulangan ke "+counter+"</p>");
+        }
+
+        document.write("<hr>"); // Garis pemisah
+
+        // 2. Perulangan Do-While
+        var ulangi = confirm("lu mau ngulang apa?");
+        var counter = 0;
+
+        do {
+            counter++;
+            ulangi = confirm("lu mau ngulang apa?");
+        } while(ulangi)
+
+        document.write("<p><strong>lu udah ngulang "+ counter +" kali</strong></p>");
+        document.write("<hr>"); // Garis pemisah
+
+        // 3. Perulangan ForEach array
+        var month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        month.forEach(function(m){
+            document.write("<p>" + m + "</p>");
+        });
+    </script>
+    
+</body>
+</html>
